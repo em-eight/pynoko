@@ -14,6 +14,7 @@
 #include <game/kart/KartMove.hh>
 #include <game/kart/Status.hh>
 #include <game/item/ItemDirector.hh>
+#include <game/field/CourseColMgr.hh>
 
 #include <host/SceneCreatorDynamic.hh>
 
@@ -647,9 +648,9 @@ NB_MODULE(PYNOKO_MODULE_NAME, m) {
         .value("MovingWaterDecaySpeed", Kart::eStatus::MovingWaterDecaySpeed)
         .value("JumpPadDisableYsusForce", Kart::eStatus::JumpPadDisableYsusForce)
         .value("HalfpipeMidair", Kart::eStatus::HalfpipeMidair)
-        .value("UNK2", Kart::eStatus::UNK2)
-        .value("SomethingWallCollision", Kart::eStatus::SomethingWallCollision)
-        .value("SoftWallDrift", Kart::eStatus::SoftWallDrift)
+        .value("SoftWallSuspension", Kart::eStatus::SoftWallSuspension)
+        .value("SoftWallPush", Kart::eStatus::SoftWallPush)
+        .value("SoftWallUnlockRotation", Kart::eStatus::SoftWallUnlockRotation)
         .value("HWG", Kart::eStatus::HWG)
         .value("AfterCannon", Kart::eStatus::AfterCannon)
         .value("ActionMidZipper", Kart::eStatus::ActionMidZipper)

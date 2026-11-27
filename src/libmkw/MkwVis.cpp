@@ -116,7 +116,7 @@ void MkwVis::load() {
     mCamera->setAspectRatio(mWidth / (float)mHeight);
 
     // course KCL
-    mKclDrawable = new KclDrawable(mKcl->prisms(), mKcl->vertices(), mKcl->nrms());
+    mKclDrawable = new KclDrawable(*mKcl);
 
     gfx::SceneNode& sceneRoot = mScene->root();
     sceneRoot.addChild(mCamera);
@@ -137,7 +137,7 @@ void MkwVis::loadObjects() {
                 continue;
             }
 
-            auto* drawable = new KclDrawable(kcl->prisms(), kcl->vertices(), kcl->nrms());
+            auto* drawable = new KclDrawable(*kcl);
             sceneRoot.addChild(drawable);
             mObjectDrawables.push_back(drawable);
             mObjectUpdaters.push_back([kclObj, drawable]() {

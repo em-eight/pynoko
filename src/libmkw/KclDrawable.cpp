@@ -35,7 +35,7 @@ static Color randomBrightColor(float minBrightness) {
     return ret;
 }
 
-KclDrawable::KclDrawable(std::span<const Field::KColData::KCollisionPrism> prisms, std::span<const EGG::Vector3f> vertices, std::span<const EGG::Vector3f> nrms) : m_prisms(prisms), m_vertices(vertices), m_nrms(nrms) {
+KclDrawable::KclDrawable(const Field::KColData& kcl) : m_prismGeometry(kcl.prismGeometry()), m_prismAttributes(kcl.prismAttributes()) {
     processData();
 }
 
@@ -98,20 +98,16 @@ const gfx::Color colorTable[] = {
 };
 
 void KclDrawable::processData() {
-    int i = 0;
-    for (const auto& prism : m_prisms) {
-        i++;
-        if (i == 1) continue;
-        const EGG::Vector3f &vtx1 = m_vertices[prism.pos_i];
-        const EGG::Vector3f &fnrm = m_nrms[prism.fnrm_i];
-        const EGG::Vector3f &enrm1 = m_nrms[prism.enrm1_i];
-        const EGG::Vector3f &enrm2 = m_nrms[prism.enrm2_i];
-        const EGG::Vector3f &enrm3 = m_nrms[prism.enrm3_i];
+    // Prisms are one-indexed; entry 0 is unused
+    for (size_t i = 1; i < m_prismGeometry.size(); ++i) {
+        const auto& prism = m_prismGeometry[i];
+        const EGG::Vector3f &vtx1 = prism.vtx;
+        const EGG::Vector3f &fnrm = prism.fnrm;
 
-        EGG::Vector3f vtx2 = GetVertex(prism.height, vtx1, fnrm, enrm3, enrm1);
-        EGG::Vector3f vtx3 = GetVertex(prism.height, vtx1, fnrm, enrm3, enrm2);
+        EGG::Vector3f vtx2 = GetVertex(prism.height, vtx1, fnrm, prism.enrm3, prism.enrm1);
+        EGG::Vector3f vtx3 = GetVertex(prism.height, vtx1, fnrm, prism.enrm3, prism.enrm2);
 
-        u16 type = KCL_ATTRIBUTE_TYPE(prism.attribute);
+        u16 type = KCL_ATTRIBUTE_TYPE(m_prismAttributes[i]);
         if (type == 0x12 || type == 0x1a || type == 0x18 || type == 0x1b) continue;
         gfx::Color color = colorTable[type];
 

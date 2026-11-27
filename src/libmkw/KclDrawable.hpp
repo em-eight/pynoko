@@ -19,7 +19,7 @@ struct KclVtx {
 
 class KclDrawable : public bolt::gfx::Drawable3d {
 public:
-    KclDrawable(std::span<const Kinoko::Field::KColData::KCollisionPrism> prisms, std::span<const Kinoko::EGG::Vector3f> vertices, std::span<const Kinoko::EGG::Vector3f> nrms);
+    explicit KclDrawable(const Kinoko::Field::KColData& kcl);
 
     virtual const bolt::gfx::VertexAttribute* attributes() const override;
     virtual int attributeCount() const override;
@@ -31,9 +31,8 @@ public:
 private:
     void processData();
 
-    std::span<const Kinoko::Field::KColData::KCollisionPrism> m_prisms;
-    std::span<const Kinoko::EGG::Vector3f> m_vertices;
-    std::span<const Kinoko::EGG::Vector3f> m_nrms;
+    std::span<const Kinoko::Field::KColData::KCollisionPrismGeometry> m_prismGeometry;
+    std::span<const Kinoko::u16> m_prismAttributes;
 
     std::vector<KclVtx> m_triangleVertices;
 };
